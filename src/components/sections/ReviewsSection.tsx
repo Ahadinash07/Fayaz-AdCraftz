@@ -1,48 +1,58 @@
 import { Star, Quote } from "lucide-react";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/ScrollReveal";
 
 const reviews = [
   {
     text: "AdCraftz transformed our online presence completely. Their team understood our goals, built a solid strategy, and delivered leads consistently. Truly the best digital marketing agency we've worked with.",
     author: "Rajesh",
     role: "Business Owner",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face",
+    image:
+      "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bWFufGVufDB8fDB8fHww",
   },
   {
     text: "Transparent, responsive, and highly professional. They kept us updated at every step and delivered results better than what we expected. Our ad performance improved within just weeks.",
     author: "Priya",
     role: "Marketing Director",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=face",
+    image:
+      "https://images.unsplash.com/photo-1653379673398-ef3ce96555c1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGluZGlhbiUyMHBpY3R1cmVzJTIwZm9yY2xpZW50JTIwcmV2aWV3fGVufDB8fDB8fHww",
   },
   {
     text: "Exceptional creativity and execution. From website design to ad campaigns, the creativity and attention to detail were outstanding. Our brand visibility has grown significantly.",
     author: "Amit",
     role: "Startup Founder",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&h=100&fit=crop&crop=face",
+    image:
+      "https://plus.unsplash.com/premium_photo-1689977927774-401b12d137d6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8bWFufGVufDB8fDB8fHww",
   },
   {
     text: "Reliable team with proven results. We saw a huge difference in our lead quality and conversions after partnering with AdCraftz. Their strategies actually work.",
     author: "Sunita",
     role: "E-commerce Manager",
-    image: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=100&h=100&fit=crop&crop=face",
+    image:
+      "https://images.unsplash.com/photo-1656236577401-6c60e0baeed5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGluZGlhbiUyMHdvbWFufGVufDB8fDB8fHww",
   },
   {
     text: "They feel more like a growth partner than an agency. The team is proactive, gives valuable insights, and genuinely cares about the success of our business. Highly recommended.",
     author: "Vikram",
     role: "CEO",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+    image:
+      "https://images.unsplash.com/photo-1583071299210-c6c113f4ac91?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjN8fG1hbnxlbnwwfHwwfHx8MA%3D%3D",
   },
   {
     text: "Full-funnel marketing done right. AdCraftz handled everything—from awareness campaigns to remarketing—and our ROI has never been better. Worth every rupee.",
     author: "Deepika",
     role: "Brand Manager",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face",
+    image:
+      "https://media.istockphoto.com/id/1387061442/photo/portrait-of-woman-on-white-background-stock-photo.webp?a=1&b=1&s=612x612&w=0&k=20&c=K1FjcPs1AQlEXurMTr040kiMio93z08k92VoMUOfzDA=",
   },
 ];
 
 export function ReviewsSection() {
   return (
-    <section id="reviews" className="py-20 lg:py-32 relative overflow-hidden">
+    <section id="reviews" className="py-20 lg:py-22 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-teal/3 to-success/5" />
 
@@ -53,16 +63,18 @@ export function ReviewsSection() {
             Client Testimonials
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            What Our{" "}
-            <span className="gradient-text">Clients Say</span>
+            What Our <span className="gradient-text">Clients Say</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Don't just take our word for it—hear from businesses we've helped grow.
+            Don't just take our word for it—hear from businesses we've helped
+            grow.
           </p>
         </ScrollReveal>
 
         {/* Reviews Grid */}
-        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
+        <StaggerContainer
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          staggerDelay={0.1}>
           {reviews.map((review, index) => (
             <StaggerItem key={index}>
               <div className="bg-card rounded-2xl p-6 border border-border card-hover h-full flex flex-col">
@@ -71,7 +83,7 @@ export function ReviewsSection() {
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className="w-5 h-5 fill-amber-400 text-amber-400"
+                      className="w-5 h-5 fill-green-400 text-amber-200 shadow-black"
                     />
                   ))}
                 </div>

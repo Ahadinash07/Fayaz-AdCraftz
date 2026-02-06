@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import logo from "@/assets/AdCraftz-logo.png";
 
 const footerLinks = {
   company: [
@@ -32,17 +33,17 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer className="bg-card border-t border-border">
-      <div className="section-container py-12 lg:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+      <div className="section-container py-12 lg:py-14">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">A</span>
-              </div>
-              <span className="font-bold text-xl">
-                Ad<span className="gradient-text">Craftz</span>
-              </span>
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-2">
+              <img
+                src={logo}
+                alt="AdCraftz Logo"
+                className="h-14 w-auto object-contain"
+              />
             </Link>
             <p className="text-muted-foreground mb-6 max-w-sm">
               The Best Digital Marketing Agency in Hyderabad. We craft digital
@@ -54,8 +55,7 @@ export function Footer() {
                   key={social.label}
                   href={social.href}
                   className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
-                  aria-label={social.label}
-                >
+                  aria-label={social.label}>
                   <social.icon className="w-5 h-5" />
                 </a>
               ))}
@@ -70,8 +70,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                  >
+                    className="text-muted-foreground hover:text-foreground transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -87,8 +86,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                  >
+                    className="text-muted-foreground hover:text-foreground transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -102,18 +100,16 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.resources.map((link) => (
                 <li key={link.label}>
-                  {'isRoute' in link && link.isRoute ? (
+                  {"isRoute" in link && link.isRoute ? (
                     <Link
                       to={link.href}
-                      className="text-muted-foreground hover:text-foreground transition-colors"
-                    >
+                      className="text-muted-foreground hover:text-foreground transition-colors">
                       {link.label}
                     </Link>
                   ) : (
                     <a
                       href={link.href}
-                      className="text-muted-foreground hover:text-foreground transition-colors"
-                    >
+                      className="text-muted-foreground hover:text-foreground transition-colors">
                       {link.label}
                     </a>
                   )}

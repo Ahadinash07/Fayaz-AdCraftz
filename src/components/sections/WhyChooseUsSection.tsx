@@ -6,7 +6,11 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/ScrollReveal";
 
 const reasons = [
   {
@@ -43,13 +47,15 @@ const reasons = [
     icon: TrendingUp,
     title: "Full-Funnel Expertise",
     description:
-      "We optimize every stage of the customer journey—awareness, engagement, and conversion—to deliver maximum ROI.",
+      "We optimize every stage of the customer journey—awareness, engagement, and conversion—to deliver maximum ROI and sustainable growth.",
   },
 ];
 
 export function WhyChooseUsSection() {
   return (
-    <section id="why-us" className="py-20 lg:py-32 bg-gradient-to-br from-orange/5 via-pink/3 to-purple/5 relative overflow-hidden">
+    <section
+      id="why-us"
+      className="py-14 lg:py-18 bg-gradient-to-br from-orange/5 via-pink/3 to-purple/5 relative overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 opacity-5">
         <img
@@ -58,7 +64,7 @@ export function WhyChooseUsSection() {
           className="w-full h-full object-cover"
         />
       </div>
-      
+
       <div className="section-container relative z-10">
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
@@ -66,17 +72,24 @@ export function WhyChooseUsSection() {
             Why Choose Us
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            Why We're the{" "}
-            <span className="gradient-text">Best Choice</span>
+            Why We’re the{" "}
+            <span className="gradient-text">
+              Best Digital Marketing Agency in Hyderabad
+            </span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            At AdCraftz, we act as your strategic growth partner, not just a
-            service provider.
+            At AdCraftz, we don’t just run campaigns — we build complete digital
+            journeys that guide your audience from awareness to conversion. Our
+            strategies are designed around the full marketing funnel, ensuring
+            that every stage of your customer’s decision-making process is
+            addressed with precision.
           </p>
         </ScrollReveal>
 
         {/* Reasons Grid */}
-        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
+        <StaggerContainer
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          staggerDelay={0.1}>
           {reasons.map((reason) => (
             <StaggerItem key={reason.title}>
               <div className="group bg-card rounded-2xl p-6 border border-border card-hover text-center h-full">

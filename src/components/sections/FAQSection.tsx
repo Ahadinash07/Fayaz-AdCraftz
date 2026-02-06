@@ -4,7 +4,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/ScrollReveal";
 
 const faqs = [
   {
@@ -15,17 +19,17 @@ const faqs = [
   {
     question: "What is a digital marketing agency?",
     answer:
-      "A place where a group of expert people work for your brand to help it grow online. At AdCraftz, our dedicated team handles SEO, Ads, content and more—acting like an extension of your business to drive real results.",
+      "A place where a group of expert people work for your brand to help it grow online. At Ad Craftz, our dedicated team handles SEO, Ads, content and more acting like an extension of your business to drive real results. This commitment to your growth is what makes AdCraftz the best digital marketing agency in Hyderabad.",
   },
   {
     question: "What services do digital marketing agencies offer?",
     answer:
-      "At AdCraftz, we offer: Search Engine Optimization (SEO), Pay-Per-Click Advertising (PPC), Social Media Marketing & Management, Content Creation & Blogging, Email Marketing, Web Design & Development, and Branding & Strategy Consulting. We create a customized digital marketing plan that truly fits your brand.",
+      "At AdCraftz, the best digital marketing agency in Hyderabad, we don’t believe in one-size-fits-all plans. We take time to understand your business, your services, and where your audience spends their time. Then we create a customised digital marketing plan that truly fits your brand and helps you reach the right people with ease. Services we Offer: • Search Engine Optimization (SEO) • Pay-Per-Click Advertising (PPC) • Social Media Marketing & Management • Content Creation & Blogging • Email Marketing• Web Design & Development• Branding & Strategy Consulting",
   },
   {
     question: "How do I choose the right digital marketing agency?",
     answer:
-      "Look for: Transparent communication—the agency should keep you updated and explain everything clearly. Real results—look for proven work, case studies, and actual growth stories. Understanding of your industry—they should know your market, your audience, and your challenges. Genuine reviews—see what real clients are saying.",
+      "If you’re looking for the best digital marketing agency in Hyderabad, start by checking a few important things: – Transparent communication — the agency should keep you updated and explain everything clearly. – Real results — look for proven work, case studies, and actual growth stories. – Understanding of your industry — they should know your market, your audience, and your challenges. – Genuine reviews — see what real clients are saying. At AdCraftz, we focus on all these points. We stay transparent, deliver measurable results, understand your business deeply, and have clientswho trust our work.",
   },
   {
     question: "How much does hiring a digital marketing agency cost?",
@@ -36,7 +40,9 @@ const faqs = [
 
 export function FAQSection() {
   return (
-    <section id="faq" className="py-20 lg:py-32 bg-gradient-to-br from-teal/5 via-accent/3 to-primary/5">
+    <section
+      id="faq"
+      className="py-14 lg:py-18 bg-gradient-to-br from-teal/5 via-accent/3 to-primary/5">
       <div className="section-container">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
@@ -45,8 +51,7 @@ export function FAQSection() {
               FAQ
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-              Frequently Asked{" "}
-              <span className="gradient-text">Questions</span>
+              Frequently Asked <span className="gradient-text">Questions</span>
             </h2>
             <p className="text-lg text-muted-foreground">
               Got questions? We've got answers.
@@ -60,8 +65,7 @@ export function FAQSection() {
                 <StaggerItem key={index}>
                   <AccordionItem
                     value={`item-${index}`}
-                    className="bg-card rounded-xl border border-border px-6 data-[state=open]:shadow-soft"
-                  >
+                    className="bg-card rounded-xl border border-border px-6 data-[state=open]:shadow-soft">
                     <AccordionTrigger className="text-left font-semibold hover:no-underline py-5">
                       {faq.question}
                     </AccordionTrigger>

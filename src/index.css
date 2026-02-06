@@ -148,7 +148,12 @@
   }
 
   .gradient-bg {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--teal)));
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--accent)),
+      hsl(var(--teal))
+    );
   }
 
   .gradient-bg-purple {
@@ -160,11 +165,16 @@
   }
 
   .gradient-bg-cool {
-    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--teal)), hsl(var(--success)));
+    background: linear-gradient(
+      135deg,
+      hsl(var(--accent)),
+      hsl(var(--teal)),
+      hsl(var(--success))
+    );
   }
 
   .gradient-bg-subtle {
-    @apply bg-gradient-to-br from-primary/5 via-accent/3 to-teal/5;
+    @apply bg-gradient-to-br from-primary/5 via-accent/5 to-teal/5;
   }
 
   .glass-effect {
@@ -176,11 +186,15 @@
   }
 
   .shadow-soft {
-    box-shadow: 0 2px 15px -3px hsl(var(--primary) / 0.1), 0 10px 20px -2px hsl(var(--primary) / 0.05);
+    box-shadow:
+      0 2px 15px -3px hsl(var(--primary) / 0.1),
+      0 10px 20px -2px hsl(var(--primary) / 0.05);
   }
 
   .shadow-soft-lg {
-    box-shadow: 0 10px 40px -10px hsl(var(--primary) / 0.15), 0 20px 50px -10px hsl(var(--primary) / 0.1);
+    box-shadow:
+      0 10px 40px -10px hsl(var(--primary) / 0.15),
+      0 20px 50px -10px hsl(var(--primary) / 0.1);
   }
 
   .text-balance {
@@ -217,7 +231,8 @@
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -226,7 +241,8 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
   }
   50% {
@@ -235,7 +251,8 @@
 }
 
 @keyframes gradient-shift {
-  0%, 100% {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
   50% {
@@ -265,9 +282,21 @@
 }
 
 /* Stagger animations */
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }
-.stagger-5 { animation-delay: 0.5s; }
-.stagger-6 { animation-delay: 0.6s; }
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+.stagger-6 {
+  animation-delay: 0.6s;
+}

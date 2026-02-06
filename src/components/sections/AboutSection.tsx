@@ -1,5 +1,9 @@
 import { CheckCircle, Target, Users, Zap } from "lucide-react";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/ScrollReveal";
 
 const features = [
   {
@@ -21,7 +25,7 @@ const features = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-20 lg:py-32 relative overflow-hidden">
+    <section id="about" className="py-12 lg:py-14 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 gradient-bg-subtle opacity-50" />
 
@@ -50,19 +54,25 @@ export function AboutSection() {
                     </div>
                     <div>
                       <div className="font-semibold text-sm">Trusted</div>
-                      <div className="text-xs text-muted-foreground">by 500+ clients</div>
+                      <div className="text-xs text-muted-foreground">
+                        by 500+ clients
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="absolute -bottom-4 -left-4 bg-card rounded-2xl p-4 shadow-soft-lg border border-border animate-float" style={{ animationDelay: "1s" }}>
+                <div
+                  className="absolute -bottom-4 -left-4 bg-card rounded-2xl p-4 shadow-soft-lg border border-border animate-float"
+                  style={{ animationDelay: "1s" }}>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
                       <Zap className="w-5 h-5 text-accent" />
                     </div>
                     <div>
                       <div className="font-semibold text-sm">Fast Results</div>
-                      <div className="text-xs text-muted-foreground">Within weeks</div>
+                      <div className="text-xs text-muted-foreground">
+                        Within weeks
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -72,29 +82,39 @@ export function AboutSection() {
 
           {/* Right - Content */}
           <ScrollReveal direction="right">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-sm text-primary">
-                About Us
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-primary/10 border border-primary/20 text-sm text-primary">
+                About US
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-                Welcome to{" "}
-                <span className="gradient-text">AdCraftz</span>
+                Welcome to <span className="gradient-text">AdCraftz</span>
               </h2>
 
               <p className="text-lg text-muted-foreground">
-                The Best Digital Marketing Agency in Hyderabad. At AdCraftz, we
-                believe every business deserves a powerful digital presence that
-                drives real growth.
+                The Best Digital Marketing Agency in Hyderabad.
               </p>
 
               <p className="text-muted-foreground">
-                We built AdCraftz with one simple vision: to make digital
+                At AdCraftz, we believe every business deserves a powerful
+                digital presence that drives real growth. What started as a
+                small team with a passion for creativity and performance has
+                grown into one of the best digital marketing agencies in
+                Hyderabad, trusted by brands across industries.
+                <br /> We built AdCraftz with one simple vision: to make digital
                 marketing transparent, result-oriented, and accessible for every
-                business—whether small, growing, or established.
+                business whether small, growing, or established.
+                <br /> Over the years, we’ve helped businesses strengthen their
+                identity online by crafting meaningful strategies across website
+                development, social media management, content creation, paid
+                advertising, and local SEO. Our approach is simple—understand
+                your brand, understand your audience, and craft digital
+                solutions that move your business forward.
               </p>
 
-              <StaggerContainer className="grid sm:grid-cols-3 gap-4 pt-4" staggerDelay={0.1}>
+              {/* <StaggerContainer
+                className="grid sm:grid-cols-3 gap-4 pt-4"
+                staggerDelay={0.1}>
                 {features.map((feature) => (
                   <StaggerItem key={feature.title}>
                     <div className="p-4 rounded-xl bg-secondary/50 border border-border">
@@ -106,12 +126,25 @@ export function AboutSection() {
                     </div>
                   </StaggerItem>
                 ))}
-              </StaggerContainer>
+              </StaggerContainer> */}
 
               <blockquote className="border-l-4 border-primary pl-6 py-2 mt-6">
                 <p className="text-lg italic text-muted-foreground">
-                  "At AdCraftz, your success isn't just a project—it's our
-                  mission."
+                  "Why AdCraftz?."
+                  <p className="text-lg italic text-muted-foreground">
+                    Because we don’t operate like a typical agency. As the Best
+                    Digital Marketing Agency in Hyderabad, we act as your
+                    strategic growth partner, not just a service provider.
+                    <br />
+                    Whether you're a startup seeking brand awareness or an
+                    established business aiming for consistent lead flow and
+                    revenue growth, we tailor every strategy to your goals, your
+                    market, and your audience.
+                  </p>
+                  <p className="py-2 gradient-text">
+                    At AdCraftz, your success isn’t just a project, it’s our
+                    mission.
+                  </p>
                 </p>
               </blockquote>
             </div>

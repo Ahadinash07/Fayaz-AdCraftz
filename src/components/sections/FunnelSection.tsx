@@ -1,130 +1,164 @@
-import { Eye, Heart, ShoppingCart, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 const funnelStages = [
   {
-    icon: Eye,
-    stage: "Top of Funnel",
-    title: "Awareness",
+    name: "Awareness",
+    color: "#208b8e",
+    width: "100%",
     description:
       "Eye-catching visuals, engaging videos, and high-impact messaging that introduce your brand and attract a wide, relevant audience.",
-    color: "from-blue-500 to-cyan-500",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=300&h=200&fit=crop",
+    icon: "👁️",
   },
   {
-    icon: Heart,
-    stage: "Middle of Funnel",
-    title: "Consideration",
+    name: "Consideration",
+    color: "#f7c948",
+    width: "75%",
     description:
       "Value-driven content, compelling ads, and retargeting strategies that educate, build trust, and nurture potential customers.",
-    color: "from-purple-500 to-pink-500",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=300&h=200&fit=crop",
+    icon: "🤔",
   },
   {
-    icon: ShoppingCart,
-    stage: "Bottom of Funnel",
-    title: "Conversion",
+    name: "Conversion",
+    color: "#e74c3c",
+    width: "50%",
     description:
       "Strong call-to-action creatives, persuasive landing pages, and laser-focused campaigns designed to drive leads, sales, and measurable results.",
-    color: "from-orange-500 to-red-500",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=200&fit=crop",
+    icon: "🎯",
   },
 ];
 
 export function FunnelSection() {
   return (
-    <section className="py-20 lg:py-32 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 gradient-bg-subtle" />
-
+    <section className="py-14 lg:py-18 relative overflow-hidden bg-gray-50">
       <div className="section-container relative z-10">
         {/* Header */}
-        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-4xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-sm text-primary mb-6">
-            Full-Funnel Marketing
+            Marketing Funnel
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            Creative Work{" "}
-            <span className="gradient-text">Across the Funnel</span>
+            Creative Work Across the{" "}
+            <span className="gradient-text">Funnel</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
-            We don't just run campaigns—we build complete digital journeys that
-            guide your audience from awareness to conversion.
+          <p className="text-lg text-muted-foreground mb-8">
+            We craft powerful, tailored creatives for every stage:
           </p>
         </ScrollReveal>
 
         {/* Funnel Visualization */}
-        <div className="max-w-4xl mx-auto">
-          <div className="relative space-y-6">
-            {funnelStages.map((stage, index) => (
-              <ScrollReveal key={stage.title} delay={index * 0.2}>
-                <div className="relative">
+        <ScrollReveal className="max-w-5xl mx-auto">
+          <div className="relative">
+            {/* Funnel Container */}
+            <div className="relative flex flex-col items-center space-y-1">
+              {funnelStages.map((stage, index) => (
+                <motion.div
+                  key={stage.name}
+                  initial={{ opacity: 0, scale: 0.8, y: 50 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{
+                    duration: 0.8,
+                    delay: index * 0.2,
+                    type: "spring",
+                    stiffness: 100,
+                  }}
+                  className="relative w-full flex flex-col items-center"
+                  style={{ zIndex: funnelStages.length - index }}>
+                  {/* Funnel Layer */}
                   <motion.div
-                    whileHover={{ scale: 1.02, x: 10 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className={`bg-card rounded-2xl overflow-hidden border border-border shadow-soft transition-all duration-300 hover:shadow-soft-lg ${
-                      index === 0
-                        ? "mx-0"
-                        : index === 1
-                        ? "mx-4 sm:mx-8"
-                        : "mx-8 sm:mx-16"
-                    }`}
-                  >
-                    <div className="flex flex-col lg:flex-row">
-                      {/* Image */}
-                      <div className="lg:w-48 h-32 lg:h-auto overflow-hidden">
-                        <img
-                          src={stage.image}
-                          alt={stage.title}
-                          className="w-full h-full object-cover"
-                        />
+                    className="relative flex items-center justify-center px-6 py-8 text-white font-bold text-xl shadow-2xl border-2 border-white/20 backdrop-blur-sm"
+                    style={{
+                      backgroundColor: stage.color,
+                      width: stage.width,
+                      clipPath:
+                        index < funnelStages.length - 1
+                          ? "polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%)"
+                          : "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+                      margin: "0 auto",
+                      boxShadow: "0 10px 30px -10px rgba(0,0,0,0.3)",
+                    }}
+                    whileHover={{
+                      scale: 1.02,
+                      boxShadow: "0 15px 40px -10px rgba(0,0,0,0.4)",
+                    }}>
+                    {/* Icon and Name */}
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl">{stage.icon}</span>
+                      <div className="text-left">
+                        <div className="text-2xl font-bold">{stage.name}</div>
                       </div>
-                      
-                      {/* Content */}
-                      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 p-6 sm:p-8 flex-1">
-                        <div
-                          className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${stage.color} flex items-center justify-center flex-shrink-0`}
-                        >
-                          <stage.icon className="w-8 h-8 text-white" />
-                        </div>
+                    </div>
 
-                        <div className="flex-1">
-                          <div className="text-sm font-medium text-primary mb-1">
-                            {stage.stage}
-                          </div>
-                          <h3 className="text-xl sm:text-2xl font-bold mb-2">
-                            {stage.title}
-                          </h3>
-                          <p className="text-muted-foreground">{stage.description}</p>
-                        </div>
-                      </div>
+                    {/* Edit Indicator */}
+                    <div className="absolute right-3 top-3 text-white/60 hover:text-white transition-colors cursor-pointer">
+                      <svg
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        viewBox="0 0 20 20">
+                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.829-2.828z" />
+                      </svg>
                     </div>
                   </motion.div>
 
-                  {/* Arrow */}
+                  {/* Description Card */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: index * 0.2 + 0.3,
+                    }}
+                    className="mt-4 w-full max-w-2xl mx-auto">
+                    <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                      <p className="text-gray-700 leading-relaxed text-center">
+                        {stage.description}
+                      </p>
+                    </div>
+                  </motion.div>
+
+                  {/* Connecting Lines */}
                   {index < funnelStages.length - 1 && (
-                    <motion.div 
-                      className="flex justify-center py-2"
-                      animate={{ y: [0, 5, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                    >
-                      <ArrowDown className="w-6 h-6 text-muted-foreground/50" />
-                    </motion.div>
+                    <motion.div
+                      className="w-1 h-8 bg-gradient-to-b from-gray-300 to-gray-400 mx-auto mt-2"
+                      initial={{ height: 0 }}
+                      animate={{ height: 32 }}
+                      transition={{
+                        duration: 0.8,
+                        delay: index * 0.2 + 0.5,
+                      }}
+                    />
                   )}
-                </div>
-              </ScrollReveal>
-            ))}
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Side Decorations */}
+            <div className="absolute -left-10 top-1/4 w-20 h-20 bg-primary/10 rounded-full blur-xl" />
+            <div className="absolute -right-10 top-1/2 w-16 h-16 bg-accent/10 rounded-full blur-xl" />
+            <div className="absolute -left-8 bottom-1/4 w-12 h-12 bg-teal/10 rounded-full blur-xl" />
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Bottom CTA */}
-        <ScrollReveal className="text-center mt-12" delay={0.6}>
-          <p className="text-lg text-muted-foreground mb-4">
-            With creativity, data-driven insights, and industry expertise, we ensure
-            your audience doesn't just see your brand—they <strong>connect with it</strong>.
-          </p>
-        </ScrollReveal>
+        {/* <ScrollReveal className="text-center mt-20" delay={1.0}>
+          <div className="bg-gradient-to-r from-primary/10 via-accent/10 to-teal/10 rounded-2xl p-8 max-w-3xl mx-auto border border-primary/20">
+            <h3 className="text-2xl font-bold mb-4">
+              <span className="gradient-text">Connect With Your Audience</span>
+            </h3>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              With a blend of creativity, data-driven insights, and industry
+              expertise, we ensure your audience doesn't just see your
+              brand—they{" "}
+              <span className="font-semibold text-primary">
+                connect with it
+              </span>
+              , <span className="font-semibold text-accent">trust it</span>, and
+              ultimately{" "}
+              <span className="font-semibold text-teal">choose it</span>.
+            </p>
+          </div>
+        </ScrollReveal> */}
       </div>
     </section>
   );

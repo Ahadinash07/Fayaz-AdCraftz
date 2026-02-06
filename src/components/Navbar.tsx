@@ -44,30 +44,26 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "glass-effect shadow-soft py-2"
-          : "bg-transparent py-3"
-      }`}
-    >
+        scrolled ? "glass-effect shadow-soft py-2" : "bg-transparent py-3"
+      }`}>
       <div className="container flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <img 
-            src={logo} 
-            alt="AdCraftz Logo" 
-            className="h-10 w-auto object-contain"
+          <img
+            src={logo}
+            alt="AdCraftz Logo"
+            className="h-14 w-auto object-contain"
           />
         </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-1">
-          {navItems.map((item) => (
+          {navItems.map((item) =>
             item.href.startsWith("/") && !item.href.includes("#") ? (
               <Link
                 key={item.label}
                 to={item.href}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
-              >
+                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
                 {item.label}
               </Link>
             ) : (
@@ -75,28 +71,26 @@ export function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={() => handleNavClick(item.href)}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
-              >
+                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
                 {item.label}
               </a>
-            )
-          ))}
+            ),
+          )}
         </nav>
 
         {/* Actions */}
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Button className="hidden sm:flex gradient-bg text-primary-foreground hover:opacity-90 transition-opacity">
-            Get Started
+            Get Quote
           </Button>
-          
+
           {/* Mobile Menu Button */}
           <Button
             variant="ghost"
             size="icon"
             className="lg:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-          >
+            onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
@@ -106,14 +100,13 @@ export function Navbar() {
       {isOpen && (
         <nav className="lg:hidden absolute top-full left-0 right-0 glass-effect border-t border-border p-4 animate-fade-in">
           <div className="flex flex-col gap-2">
-            {navItems.map((item) => (
+            {navItems.map((item) =>
               item.href.startsWith("/") && !item.href.includes("#") ? (
                 <Link
                   key={item.label}
                   to={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
-                >
+                  className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
                   {item.label}
                 </Link>
               ) : (
@@ -121,14 +114,13 @@ export function Navbar() {
                   key={item.label}
                   href={item.href}
                   className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
-                  onClick={() => handleNavClick(item.href)}
-                >
+                  onClick={() => handleNavClick(item.href)}>
                   {item.label}
                 </a>
-              )
-            ))}
+              ),
+            )}
             <Button className="mt-2 gradient-bg text-primary-foreground">
-              Get Started
+              Get Quote
             </Button>
           </div>
         </nav>
