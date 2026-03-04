@@ -32,7 +32,7 @@ const funnelStages = [
 
 export function FunnelSection() {
   return (
-    <section className="py-14 lg:py-18 relative overflow-hidden bg-gray-50">
+    <section className="py-14 lg:py-18 relative overflow-hidden bg-gradient-to-br from-primary/5 via-accent/3 to-teal/5">
       <div className="section-container relative z-10">
         {/* Header */}
         <ScrollReveal className="text-center max-w-4xl mx-auto mb-16">

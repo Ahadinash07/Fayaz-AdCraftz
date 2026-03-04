@@ -1,4 +1,5 @@
 import { Star, Quote } from "lucide-react";
+import Image from "next/image";
 import {
   ScrollReveal,
   StaggerContainer,
@@ -52,9 +53,7 @@ const reviews = [
 
 export function ReviewsSection() {
   return (
-    <section id="reviews" className="py-20 lg:py-22 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-teal/3 to-success/5" />
+    <section id="reviews" className="py-20 lg:py-22 relative overflow-hidden bg-gradient-to-br from-primary/5 via-accent/3 to-teal/5">
 
       <div className="section-container relative z-10">
         {/* Header */}
@@ -66,7 +65,7 @@ export function ReviewsSection() {
             What Our Clients Say
           </h2>
           <p className="text-lg text-muted-foreground">
-            Don't just take our word for it—hear from businesses we've helped
+            Don&apos;t just take our word for it—hear from businesses we&apos;ve helped
             grow.
           </p>
         </ScrollReveal>
@@ -93,14 +92,16 @@ export function ReviewsSection() {
 
                 {/* Review Text */}
                 <p className="text-muted-foreground mb-6 leading-relaxed flex-1">
-                  "{review.text}"
+                  &quot;{review.text}&quot;
                 </p>
 
                 {/* Author */}
                 <div className="flex items-center gap-3">
-                  <img
+                  <Image
                     src={review.image}
                     alt={review.author}
+                    width={48}
+                    height={48}
                     className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
                   />
                   <div>

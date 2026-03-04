@@ -42,7 +42,7 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="py-14 lg:py-18 bg-gradient-to-br from-teal/5 via-accent/3 to-primary/5">
+      className="py-14 lg:py-18 bg-gradient-to-br from-primary/5 via-accent/3 to-teal/5">
       <div className="section-container">
         <div className="max-w-4xl mx-auto">
           {/* Header */}

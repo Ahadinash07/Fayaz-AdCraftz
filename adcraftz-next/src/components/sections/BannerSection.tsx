@@ -1,6 +1,6 @@
 export function BannerSection() {
   return (
-    <section className="relative w-full h-screen mt-16 overflow-hidden">
+    <section className="relative w-full h-screen mt-16 overflow-hidden bg-gradient-to-br from-primary/5 via-accent/3 to-teal/5">
       <img
         src="/images/digital-marketing-banner.jpg"
         alt="Digital Marketing"

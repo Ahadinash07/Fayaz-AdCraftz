@@ -55,15 +55,7 @@ export function WhyChooseUsSection() {
   return (
     <section
       id="why-us"
-      className="py-14 lg:py-18 bg-gradient-to-br from-orange/5 via-pink/3 to-purple/5 relative overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 opacity-5">
-        <img
-          src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1920&h=1080&fit=crop"
-          alt=""
-          className="w-full h-full object-cover"
-        />
-      </div>
+      className="py-14 lg:py-18 bg-gradient-to-br from-primary/5 via-accent/3 to-teal/5 relative overflow-hidden">
 
       <div className="section-container relative z-10">
         {/* Header */}

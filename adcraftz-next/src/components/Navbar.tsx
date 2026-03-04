@@ -11,30 +11,22 @@ const navItems = [
   { label: "Home", href: "/#home" },
   { label: "About Us", href: "/#about" },
   { label: "Services", href: "/#services" },
-  { label: "Case Studies", href: "/#case-studies" },
-  { label: "Reviews", href: "/#reviews" },
+  // { label: "Case Studies", href: "/#case-studies" },
+  // { label: "Reviews", href: "/#reviews" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const pathname = usePathname();
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
     if (href.startsWith("/#")) {
       const sectionId = href.substring(2);
-      if (pathname === "/") {
+      if (typeof window !== 'undefined') {
         const element = document.getElementById(sectionId);
         if (element) {
           element.scrollIntoView({ behavior: "smooth" });
@@ -45,17 +37,15 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass-effect shadow-soft" : "bg-transparent"
-      }`}>
+      className="fixed top-0 left-0 right-0 z-50 glass-effect shadow-soft transition-all duration-300"
+    >
       <div className="section-container flex items-center justify-between py-3">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0">
           <img
             src="/images/AdCraftz-logo.png"
             alt="AdCraftz Logo"
-            style={{ height: "56px", width: "auto" }}
-            className="object-contain"
+            className="h-14 w-auto object-contain"
           />
         </Link>
 
@@ -66,15 +56,17 @@ export function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
+                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+              >
                 {item.label}
               </Link>
             ) : (
               <a
                 key={item.label}
                 href={item.href}
+                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
                 onClick={() => handleNavClick(item.href)}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
+              >
                 {item.label}
               </a>
             ),
@@ -93,7 +85,8 @@ export function Navbar() {
             variant="ghost"
             size="icon"
             className="lg:hidden"
-            onClick={() => setIsOpen(!isOpen)}>
+            onClick={() => setIsOpen(!isOpen)}
+          >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
@@ -108,16 +101,18 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
+                  onClick={() => handleNavClick(item.href)}
+                  className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+                >
                   {item.label}
                 </Link>
               ) : (
                 <a
                   key={item.label}
                   href={item.href}
+                  onClick={() => handleNavClick(item.href)}
                   className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
-                  onClick={() => handleNavClick(item.href)}>
+                >
                   {item.label}
                 </a>
               ),

@@ -1,44 +1,14 @@
 "use client";
 
-import { Mail, Phone, MapPin, Send, User, Briefcase } from "lucide-react";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
-import { useState } from "react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@radix-ui/react-select";
 import FormSection from "./FormSection";
 
 export function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    service: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-  };
-
-  const benefits = [
-    "Free Strategy Session",
-    "No Hidden Charges",
-    "24/7 Support",
-  ];
 
   return (
-    <section id="contact" className="py-14 lg:py-18 relative overflow-hidden">
+    <section id="contact" className="py-14 lg:py-18 relative overflow-hidden bg-gradient-to-br from-primary/5 via-accent/3 to-teal/5">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple/3 to-pink/5" />
       <motion.div
         className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
         animate={{
@@ -66,8 +36,8 @@ export function ContactSection() {
             Looking for the Best Digital Marketing Agency in Hyderabad?
           </h2>
           <p className="text-lg text-muted-foreground">
-            Let's discuss how we can help your business grow. Fill out the form
-            and we'll get back to you within 24 hours.
+            Let&apos;s discuss how we can help your business grow. Fill out the form
+            and we&apos;ll get back to you within 24 hours.
           </p>
         </ScrollReveal>
 

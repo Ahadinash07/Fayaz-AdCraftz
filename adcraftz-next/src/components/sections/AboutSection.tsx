@@ -1,33 +1,12 @@
-import { CheckCircle, Target, Users, Zap } from "lucide-react";
+import { CheckCircle, Zap } from "lucide-react";
+import Image from "next/image";
 import {
   ScrollReveal,
-  StaggerContainer,
-  StaggerItem,
 } from "@/components/animations/ScrollReveal";
-
-const features = [
-  {
-    icon: Target,
-    title: "Result-Oriented",
-    description: "Strategies focused on measurable outcomes",
-  },
-  {
-    icon: Users,
-    title: "Strategic Partner",
-    description: "We work as an extension of your team",
-  },
-  {
-    icon: Zap,
-    title: "Transparent",
-    description: "Clear insights at every step",
-  },
-];
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-12 lg:py-14 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 gradient-bg-subtle opacity-50" />
+    <section id="about" className="py-12 lg:p-12 bg-gradient-to-br from-primary/5 via-accent/3 to-teal/5 relative overflow-hidden">
 
       <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -38,9 +17,11 @@ export function AboutSection() {
                 {/* Main Image */}
                 <div className="absolute inset-4 rounded-3xl gradient-bg opacity-20" />
                 <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-soft-lg border border-border">
-                  <img
+                  <Image
                     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=600&fit=crop"
                     alt="AdCraftz Team"
+                    width={600}
+                    height={600}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
@@ -130,21 +111,21 @@ export function AboutSection() {
 
               <blockquote className="border-l-4 border-primary pl-6 py-2 mt-6">
                 <p className="text-lg italic text-muted-foreground">
-                  "Why AdCraftz?."
-                  <p className="text-lg italic text-muted-foreground">
-                    Because we don’t operate like a typical agency. As the Best
-                    Digital Marketing Agency in Hyderabad, we act as your
-                    strategic growth partner, not just a service provider.
-                    <br />
-                    Whether you're a startup seeking brand awareness or an
-                    established business aiming for consistent lead flow and
-                    revenue growth, we tailor every strategy to your goals, your
-                    market, and your audience.
-                  </p>
-                  <p className="py-2 gradient-text">
-                    At AdCraftz, your success isn’t just a project, it’s our
-                    mission.
-                  </p>
+                  &quot;Why AdCraftz?&quot;
+                </p>
+                <p className="text-lg italic text-muted-foreground">
+                  Because we don&apos;t operate like a typical agency. As the Best
+                  Digital Marketing Agency in Hyderabad, we act as your
+                  strategic growth partner, not just a service provider.
+                  <br />
+                  Whether you&apos;re a startup seeking brand awareness or an
+                  established business aiming for consistent lead flow and
+                  revenue growth, we tailor every strategy to your goals, your
+                  market, and your audience.
+                </p>
+                <p className="py-2 gradient-text">
+                  At AdCraftz, your success isn&apos;t just a project, it&apos;s our
+                  mission.
                 </p>
               </blockquote>
             </div>

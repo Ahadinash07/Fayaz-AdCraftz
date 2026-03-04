@@ -13,56 +13,63 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/animations/ScrollReveal";
+import Link from "next/link";
+import Image from "next/image";
 
 const services = [
   {
     icon: Globe,
-    title:
-      "Website Development & Maintenance – Your Digital Presence Starts Here",
+    title: "Website Development & Maintenance – Your Digital Presence Starts Here",
     description:
-      "Your website is your digital storefront. It’s where first impressions are made, trust is built, and conversions happen. We create visually stunning, responsive, and user-friendly websites that are tailored to your brand’s identity. But we don’t stop there. Our website maintenance services ensure your site stays updated, secure, and high-performing. From regular content updates and performance monitoring to enhancing speed and fixing technical issues – we keep your website in top shape.Why It Matters: Your audience judges your brand within seconds of landing on your website. Let’s make sure it’s a memorable experience.",
+      "Web development is the art and science of building websites that look amazing, work flawlessly, and keep users coming back. But it’s more than just code—it’s about crafting an immersive experience that reflects your brand’s voice, values, and purpose. Think of your website as your digital handshake with the world. A high-performing site doesn’t just exist—it works for you. It attracts leads, builds trust, engages users, and converts visitors into loyal customers. And that’s exactly what we do at Adcraftz.",
     image:
       "https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=250&fit=crop",
+    slug: "web-development",
   },
   {
     icon: Search,
-    title: "SEO (Search Engine Optimization) – Rank Higher, Reach Farther",
+    title: "Search Engine Optimization (SEO) – Get Found. Stay Ahead.",
     description:
-      "What good is a website if no one can find it? Our SEO services are all about putting your brand in front of the right audience. Through a powerful combination of on-page optimization, off-page strategies, technical SEO, and local SEO, we boost your website’s  visibility and credibility.We dig deep into keyword research, enhance your website’s structure, and build high-quality backlinks to improve your search rankings. And for businesses targeting local customers, our local SEO solutions make sure you dominate local search results, attract foot traffic, and convert clicks into customers. Why It Matters: 93% of online experiences begin with a search engine. Let’s make sure you’re on top.",
+      "Your website might look great, but if no one can find it, it’s like having a billboard in the desert. That’s where SEO comes in. At Adcraftz, we turn your website into a magnet for organic traffic helping you rank higher, attract the right visitors, and convert them into loyal customers. We blend technical expertise, keyword strategy, and content optimization to make sure your brand dominates search results, not by chance, but by design.",
     image:
       "https://images.unsplash.com/photo-1562577309-4932fdd64cd1?w=400&h=250&fit=crop",
+    slug: "seo",
   },
   {
     icon: Share2,
-    title: "Social Media Management – Building Your Brand’s Voice",
+    title: "Social Media Management – Build a Brand That Connects",
     description:
-      "Your audience is on social media. Are you? We craft engaging social media strategies that not only boost your presence but build genuine connections with your audience. Whether it’s Facebook, Instagram, or LinkedIn – we ensure your brand is consistent, relatable, and engaging. From content creation and scheduling to audience engagement and paid advertising, we handle it all. Our strategies are data-driven, creative, and customized to amplify your reach, engagement, and conversions. Why It Matters: Social media isn’t just about likes and shares. It’s about creating meaningful interactions that convert into loyal customers.",
+      "Social media isn’t just about posting, it’s about connecting. Your audience wants authenticity, value, and consistency, and at Adcraftz, we make sure your brand delivers all three. We craft social strategies that blend creativity with clarity, helping your brand not only grow followers but also build relationships that matter. From strategy to content creation, community management to analytics, we handle it all so you can focus on running your business while we grow your presence.",
     image:
       "https://images.unsplash.com/photo-1643503640904-75c1a2093570?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjJ8fHNvY2lhbCUyMG1lZGlhfGVufDB8fDB8fHww",
+    slug: "social-media-management",
   },
   {
     icon: FileText,
-    title: "Content Management – Let’s Tell Your Story",
+    title: "Content Management Services – Let’s Tell Your Story",
     description:
-      "Content is the heart of your online presence. It’s how you communicate your brand’s message, showcase your expertise, and engage your audience. We create high-quality, SEO-optimized content that speaks to your audience and drives them to take action. From blogs and website content to social media posts and ad copy, we deliver content that is relevant, persuasive, and valuable. Our content management approach ensures your brand stays fresh, authoritative, and engaging.",
+      "Struggling to Get Noticed Online? Let’s be real, if your content isn’t speaking to your audience, you’re invisible. No clicks, no leads, no conversions. That’s exactly where our Content Management Services make the difference. What Is Content Management, Really? It’s more than posting the occasional blog or writing a few website lines. True content management is a strategic process of planning, creating, optimizing, and distributing content that actually works—for your audience and for search engines.",
     image:
       "https://images.unsplash.com/photo-1455849318743-b2233052fcff?w=400&h=250&fit=crop",
+    slug: "content-management-services",
   },
   {
     icon: Target,
-    title: "Paid Advertising (PPC & Social Ads) – Reach Your Audience Faster",
+    title: "Performance Marketing – Turn Clicks Into Conversions",
     description:
-      "Sometimes, organic reach isn’t enough. That’s where our paid advertising expertise comes in. Whether it’s Google Ads, Facebook Ads, Instagram Ads, or LinkedIn Ads, we create campaigns that drive immediate traffic, leads, and conversions. We optimize every aspect of your ad campaigns – from keyword research and creative development to targeting and remarketing. With a strategic approach to PPC and social ads, we ensure you get the maximum ROI for your investment. Why It Matters: Paid ads offer instant visibility. Let’s make sure you’re seen by the right people at the right time.",
+      "Your audience is online every day, scrolling, searching, and engaging. The question is: are they finding you? At Adcraftz, we make sure they do. Performance marketing is all about results, real, measurable, and scalable. We don’t just run ads, we craft data-driven campaigns that bring in quality leads, boost conversions, and deliver an exceptional return on every dollar you invest. Think of it as fuel for your brand’s growth engine.",
     image:
       "https://images.unsplash.com/photo-1533750516457-a7f992034fec?w=400&h=250&fit=crop",
+    slug: "performance-marketing",
   },
   {
     icon: MapPin,
-    title: "Local SEO – Own Your Local Market",
+    title: "Local SEO – Unlock the Power of Local SEO That Actually Works",
     description:
-      "If your business serves a specific area, you need to dominate local searches. Our local SEO services focus on optimizing your online presence for local audiences. Through Google My Business optimization, local keyword targeting, and citation building, we make sure you appear prominently in local search results. Whether you’re a local service provider or a brick-and-mortar store, we help you attract customers from your area, increase foot traffic, and enhance your reputation. Why It Matters: 46% of all Google searches are looking for local information. Make sure you’re the first name they see.",
+      "Ready to Attract More Local Customers? Why Local SEO And Why It Matters Right Now Imagine this: A potential customer nearby pulls out their phone and searches 'best [your service] near me.' They’re not just browsing, they’re ready to buy, book, or stop by. Now here’s the million-dollar question: Will they find you or your competition? If your business isn’t showing up when it matters most, you’re not just missing traffic, you’re handing it directly to your competitors.",
     image:
       "https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?w=400&h=250&fit=crop",
+    slug: "local-seo",
   },
 ];
 
@@ -92,45 +99,49 @@ export function ServicesSection() {
           staggerDelay={0.1}>
           {services.map((service) => (
             <StaggerItem key={service.title}>
-              <div className="group relative bg-card rounded-2xl border border-border card-hover overflow-hidden h-full flex flex-col">
-                {/* Service Image */}
-                <div className="relative h-40 overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
-                  <div className="absolute bottom-3 left-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center shadow-lg">
-                      <service.icon className="w-6 h-6 text-primary-foreground" />
+              <Link href={`/services/${service.slug}`}>
+                <div className="group relative bg-card rounded-2xl border border-border card-hover overflow-hidden h-full flex flex-col cursor-pointer">
+                  {/* Service Image */}
+                  <div className="relative h-40 overflow-hidden">
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      width={400}
+                      height={250}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center shadow-lg">
+                        <service.icon className="w-6 h-6 text-primary-foreground" />
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
-                    {service.title}
-                  </h3>
+                  <div className="p-6 flex flex-col flex-1">
+                    <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
+                      {service.title}
+                    </h3>
 
-                  <p className="text-muted-foreground mb-4 line-clamp-3 flex-1">
-                    {service.description}
-                  </p>
-
-                  {/* <div className="p-3 rounded-lg bg-primary/5 border border-primary/10 mb-4">
-                    <p className="text-sm text-primary font-medium">
-                      💡 {service.highlight}
+                    <p className="text-muted-foreground mb-4 line-clamp-3 flex-1">
+                      {service.description}
                     </p>
-                  </div> */}
 
-                  <Button
-                    variant="ghost"
-                    className="p-0 h-auto text-primary hover:text-primary/80 group/btn self-start">
-                    Learn More
-                    <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                  </Button>
+                    {/* <div className="p-3 rounded-lg bg-primary/5 border border-primary/10 mb-4">
+                      <p className="text-sm text-primary font-medium">
+                        💡 {service.highlight}
+                      </p>
+                    </div> */}
+
+                    <Button
+                      variant="ghost"
+                      className="p-0 text-primary">
+                      Learn More
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              </Link>
             </StaggerItem>
           ))}
         </StaggerContainer>
