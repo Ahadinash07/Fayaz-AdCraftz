@@ -6,8 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ScrollReveal,
-  StaggerContainer,
-  StaggerItem,
 } from "@/components/animations/ScrollReveal";
 
 const benefits = [
